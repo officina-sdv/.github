@@ -15,491 +15,135 @@
 
 The industry is converging on shared open-source vehicle software: **Eclipse S-CORE** as the middleware and **X-Verse** as the co-simulation environment. Officina SDV is the factory around that software. It builds it, tests it in simulation and on real hardware, and keeps the proof that it works. It runs in your own data centre, next to your test lab, and you work with it from GitHub.
 
-> **Status — 3 December 2026:** Officina SDV is under development. The lab foundation has been validated as a proof of concept; job submission is in progress. The checklist below distinguishes completed work from remaining capabilities. The architecture and capability descriptions elsewhere on this page describe the intended platform, not a released feature set.
+> **Status — 3 December 2026:** Officina SDV is under development. The lab foundation has been validated as a proof of concept; job submission is in progress. The delivery tables below distinguish completed work from remaining capabilities. The architecture and capability descriptions elsewhere on this page describe the intended platform, not a released feature set.
 
 ---
 
 ## Delivery checklist
 
-Each feature has its own checklist. Checked items are complete within the stated scope; unchecked items remain pending. **In progress** identifies active implementation. A completed proof of concept does not establish production readiness. Later features and target extensions remain provisional, with no committed delivery dates.
+One row per feature, grouped by delivery area. Status applies to the whole feature within its stated scope.
+
+**Status key:** ✅ Complete (lab PoC) · 🚧 In progress · 📝 Preparation only · ⬜ Pending
+
+A completed proof of concept does not establish production readiness. Preparation does not mean the build or runtime has been verified. Later features and target extensions remain provisional, with no committed delivery dates.
+
+[MVP Hackathon](#mvp-hackathon) · [Additional MVP capabilities](#additional-mvp-capabilities) · [Core platform](#core-platform) · [Builds, virtual targets and developer tools](#builds-virtual-targets-and-developer-tools) · [Simulation](#simulation) · [Benches, collaboration and release](#benches-collaboration-and-release) · [Reference cockpit and target extensions](#reference-cockpit-and-target-extensions)
 
 ### MVP Hackathon
 
 The demonstration connects GitHub, the on-premises factory, X-Verse/CARLA and a selected S-CORE cruise-control component on direct QNX on Raspberry Pi 5. Target outputs are initially captured for comparison with the simulation. Android Automotive and the safety-display cockpit belong to the post-hackathon programme. The features below contribute to the demonstration; their full capabilities may extend beyond the hackathon slice.
 
-#### Lab platform
-
-**Status: Complete for the lab proof of concept.**
-
-- [x] Deploy the lab platform and its core services: identity, secrets, registry, workflow engine, GitOps and object storage.
-- [x] Apply pinned platform configuration through the deployer and GitOps.
-- [x] Complete a lab deployment with all 16 smoke checks passing and its installation evidence stored.
-- [x] Integrate the lab foundation into the development branch.
-
-#### Job submission
-
-**Status: In progress.**
-
-- [ ] **In progress:** submit a workflow through officina-switchboard and the CLI, with identity and role checks, status, a bounded log tail and a write-once run record. Initial implementation is underway; live validation and integration remain.
-
-#### GitHub relay
-
-**Status: Pending.**
-
-- [ ] Connect GitHub through an outbound-only relay and ephemeral runners, returning workflow results to the required check.
-
-#### Build and test lanes
-
-**Status: Pending.**
-
-- [ ] Add build and test lanes for S-CORE and the vehicle controller, with signed container images.
-
-#### Bench worker
-
-**Status: Pending.**
-
-- [ ] Add an isolated bench worker with one run at a time and recorded execution identity.
-
-#### X-Verse scenario hosting
-
-**Status: Pending.**
-
-- [ ] Host the pinned X-Verse stack and a headless driving scenario on the bench worker.
-
-#### Evidence ledger — initial capabilities
-
-**Status: Pending.**
-
-- [ ] Provide evidence queries and reports linking requirements, tests, results, artefact digests and bench identity.
-
-#### Cruise-control safety scenarios
-
-**Status: Pending.**
-
-- [ ] Validate cruise-control safety scenarios, timing limits and deliberately incorrect fixes.
-
-#### Run dashboards
-
-**Status: Pending.**
-
-- [ ] Show per-run vehicle signals and bench status in dashboards.
-
-#### S-CORE application build for QNX
-
-**Status: Preparation in progress; build and runtime unverified.**
-
-- [ ] Build the selected application and S-CORE middleware for QNX with reproducible evidence.
-
-#### QNX board bring-up
-
-**Status: Pending.**
-
-- [ ] Run a minimal QNX application on the physical board.
-- [ ] Bring up and validate the board, operating system and radar payload on the supported hardware configuration.
-
-#### Connected scenario and target comparison
-
-**Status: Pending.**
-
-- [ ] Connect simulation clock, speed, speed adjustment and cruise engagement to the selected application on QNX.
-- [ ] Capture target speed, acceleration request and cancel outputs, and compare them with the simulation.
-- [ ] Inject radar-data loss and record the observed target and scenario behavior.
-
-#### Hackathon demonstration
-
-**Status: Pending.**
-
-- [ ] Complete the end-to-end demonstration and MVP acceptance checks.
-- [ ] Record the commit-to-result workflow and publish reproducible demonstration instructions and video.
+| Feature | Status | Deliverables |
+|---|---|---|
+| **Lab platform** | ✅ Complete (lab PoC) | ✓ Deploy the lab platform and its core services: identity, secrets, registry, workflow engine, GitOps and object storage.<br>✓ Apply pinned platform configuration through the deployer and GitOps.<br>✓ Complete a lab deployment with all 16 smoke checks passing and its installation evidence stored.<br>✓ Integrate the lab foundation into the development branch. |
+| **Job submission** | 🚧 In progress | Submit a workflow through officina-switchboard and the CLI, with identity and role checks, status, a bounded log tail and a write-once run record. Initial implementation is underway; live validation and integration remain. |
+| **GitHub relay** | ⬜ Pending | Connect GitHub through an outbound-only relay and ephemeral runners, returning workflow results to the required check. |
+| **Build and test lanes** | ⬜ Pending | Add build and test lanes for S-CORE and the vehicle controller, with signed container images. |
+| **Bench worker** | ⬜ Pending | Add an isolated bench worker with one run at a time and recorded execution identity. |
+| **X-Verse scenario hosting** | ⬜ Pending | Host the pinned X-Verse stack and a headless driving scenario on the bench worker. |
+| **Evidence ledger — initial capabilities** | ⬜ Pending | Provide evidence queries and reports linking requirements, tests, results, artefact digests and bench identity. |
+| **Cruise-control safety scenarios** | ⬜ Pending | Validate cruise-control safety scenarios, timing limits and deliberately incorrect fixes. |
+| **Run dashboards** | ⬜ Pending | Show per-run vehicle signals and bench status in dashboards. |
+| **S-CORE application build for QNX** | 📝 Preparation only | Build the selected application and S-CORE middleware for QNX with reproducible evidence. |
+| **QNX board bring-up** | ⬜ Pending | • Run a minimal QNX application on the physical board.<br>• Bring up and validate the board, operating system and radar payload on the supported hardware configuration. |
+| **Connected scenario and target comparison** | ⬜ Pending | • Connect simulation clock, speed, speed adjustment and cruise engagement to the selected application on QNX.<br>• Capture target speed, acceleration request and cancel outputs, and compare them with the simulation.<br>• Inject radar-data loss and record the observed target and scenario behavior. |
+| **Hackathon demonstration** | ⬜ Pending | • Complete the end-to-end demonstration and MVP acceptance checks.<br>• Record the commit-to-result workflow and publish reproducible demonstration instructions and video. |
 
 ### Additional MVP capabilities
 
 These complete the broader MVP beyond the focused hackathon demonstration.
 
-#### Complete workflow API and CLI
-
-**Status: Pending.**
-
-- [ ] Complete the workflow API and CLI: discovery, filtering, logs, cancellation, deletion, artefacts and capacity admission.
-
-#### Complete GitHub relay
-
-**Status: Pending.**
-
-- [ ] Complete GitHub integration: webhook mode, protected checks, account linking and adapter support.
-
-#### Physical Raspberry Pi bench
-
-**Status: Pending.**
-
-- [ ] Connect the physical Raspberry Pi bench, with reservations and health checks.
-
-#### Signed supplier delivery
-
-**Status: Pending.**
-
-- [ ] Demonstrate signed supplier delivery, verification, replay and rejection of tampered images.
+| Feature | Status | Deliverables |
+|---|---|---|
+| **Complete workflow API and CLI** | ⬜ Pending | Complete the workflow API and CLI: discovery, filtering, logs, cancellation, deletion, artefacts and capacity admission. |
+| **Complete GitHub relay** | ⬜ Pending | Complete GitHub integration: webhook mode, protected checks, account linking and adapter support. |
+| **Physical Raspberry Pi bench** | ⬜ Pending | Connect the physical Raspberry Pi bench, with reservations and health checks. |
+| **Signed supplier delivery** | ⬜ Pending | Demonstrate signed supplier delivery, verification, replay and rejection of tampered images. |
 
 ### Core platform
 
-#### Mod system
-
-**Status: Pending.**
-
-- [ ] Manage mods, dependencies, pinned revisions and private extensions.
-
-#### Developer portal
-
-**Status: Pending.**
-
-- [ ] Deliver the developer portal with tools, administration and per-mod pages.
-
-#### Storage and shared templates
-
-**Status: Pending.**
-
-- [ ] Provide per-user storage, additional storage classes and shared workflow templates.
-
-#### Secrets and identity
-
-**Status: Pending.**
-
-- [ ] Complete secrets and identity management, directory federation, MFA and short-lived access.
-
-#### Teardown and upgrades
-
-**Status: Pending.**
-
-- [ ] Support ordered teardown and verified upgrades while preserving evidence and keys.
-
-#### Tenants and sub-environments
-
-**Status: Pending.**
-
-- [ ] Isolate tenants and sub-environments with their own quotas and configuration.
-
-#### Air-gap and mirrors
-
-**Status: Pending.**
-
-- [ ] Support offline mirrors, transfer bundles and air-gapped installation.
-
-#### Availability and backup
-
-**Status: Pending.**
-
-- [ ] Validate high availability, backups and disaster recovery.
-
-#### Observability
-
-**Status: Pending.**
-
-- [ ] Deliver platform metrics, logs, traces, dashboards and alert routing.
+| Feature | Status | Deliverables |
+|---|---|---|
+| **Mod system** | ⬜ Pending | Manage mods, dependencies, pinned revisions and private extensions. |
+| **Developer portal** | ⬜ Pending | Deliver the developer portal with tools, administration and per-mod pages. |
+| **Storage and shared templates** | ⬜ Pending | Provide per-user storage, additional storage classes and shared workflow templates. |
+| **Secrets and identity** | ⬜ Pending | Complete secrets and identity management, directory federation, MFA and short-lived access. |
+| **Teardown and upgrades** | ⬜ Pending | Support ordered teardown and verified upgrades while preserving evidence and keys. |
+| **Tenants and sub-environments** | ⬜ Pending | Isolate tenants and sub-environments with their own quotas and configuration. |
+| **Air-gap and mirrors** | ⬜ Pending | Support offline mirrors, transfer bundles and air-gapped installation. |
+| **Availability and backup** | ⬜ Pending | Validate high availability, backups and disaster recovery. |
+| **Observability** | ⬜ Pending | Deliver platform metrics, logs, traces, dashboards and alert routing. |
 
 ### Builds, virtual targets and developer tools
 
-#### S-CORE multi-target builds
-
-**Status: Pending.**
-
-- [ ] Build S-CORE across supported operating systems and architectures with pinned toolchains.
-
-#### Build acceleration
-
-**Status: Pending.**
-
-- [ ] Provide shared build caching and remote execution with trust separation.
-
-#### Virtual ECUs
-
-**Status: Pending.**
-
-- [ ] Run virtual ECUs and persistent developer shells, including consoles and multi-ECU networks.
-
-#### Integration tests
-
-**Status: Pending.**
-
-- [ ] Run integration tests on containers and virtual targets, preserving diagnostic artefacts.
-
-#### Integration and promotion
-
-**Status: Pending.**
-
-- [ ] Automate integration and promotion of known-good module sets and system images.
-
-#### Quality gates
-
-**Status: Pending.**
-
-- [ ] Enforce static analysis, coverage, dependency licensing and documentation checks.
-
-#### Release bundles
-
-**Status: Pending.**
-
-- [ ] Publish signed release bundles with source revisions, SBOMs and provenance.
-
-#### Evidence ledger — complete capabilities
-
-**Status: Pending.**
-
-- [ ] Complete evidence aggregation, retention and assessor exports.
-
-#### AI-assisted failure review
-
-**Status: Pending.**
-
-- [ ] Provide self-hosted AI-assisted failure review.
-
-#### Developer workspaces
-
-**Status: Pending.**
-
-- [ ] Deliver browser workspaces integrated with caches, mirrors and virtual targets.
+| Feature | Status | Deliverables |
+|---|---|---|
+| **S-CORE multi-target builds** | ⬜ Pending | Build S-CORE across supported operating systems and architectures with pinned toolchains. |
+| **Build acceleration** | ⬜ Pending | Provide shared build caching and remote execution with trust separation. |
+| **Virtual ECUs** | ⬜ Pending | Run virtual ECUs and persistent developer shells, including consoles and multi-ECU networks. |
+| **Integration tests** | ⬜ Pending | Run integration tests on containers and virtual targets, preserving diagnostic artefacts. |
+| **Integration and promotion** | ⬜ Pending | Automate integration and promotion of known-good module sets and system images. |
+| **Quality gates** | ⬜ Pending | Enforce static analysis, coverage, dependency licensing and documentation checks. |
+| **Release bundles** | ⬜ Pending | Publish signed release bundles with source revisions, SBOMs and provenance. |
+| **Evidence ledger — complete capabilities** | ⬜ Pending | Complete evidence aggregation, retention and assessor exports. |
+| **AI-assisted failure review** | ⬜ Pending | Provide self-hosted AI-assisted failure review. |
+| **Developer workspaces** | ⬜ Pending | Deliver browser workspaces integrated with caches, mirrors and virtual targets. |
 
 ### Simulation
 
-#### X-Verse platform hosting
-
-**Status: Pending.**
-
-- [ ] Host multi-tenant X-Verse simulation services with resource admission and isolated FMU execution.
-
-#### Scenario operations
-
-**Status: Pending.**
-
-- [ ] Support scenario execution, parameter sweeps, replay, import, pause, resume and abort.
-
-#### S-CORE in the loop
-
-**Status: Pending.**
-
-- [ ] Connect S-CORE virtual ECUs to scenarios over automotive interfaces.
-
-#### Deterministic runs and telemetry
-
-**Status: Pending.**
-
-- [ ] Validate deterministic execution and rebuilds, with telemetry tied to simulation time and run identity.
+| Feature | Status | Deliverables |
+|---|---|---|
+| **X-Verse platform hosting** | ⬜ Pending | Host multi-tenant X-Verse simulation services with resource admission and isolated FMU execution. |
+| **Scenario operations** | ⬜ Pending | Support scenario execution, parameter sweeps, replay, import, pause, resume and abort. |
+| **S-CORE in the loop** | ⬜ Pending | Connect S-CORE virtual ECUs to scenarios over automotive interfaces. |
+| **Deterministic runs and telemetry** | ⬜ Pending | Validate deterministic execution and rebuilds, with telemetry tied to simulation time and run identity. |
 
 ### Benches, collaboration and release
 
-#### Benches at scale
-
-**Status: Pending.**
-
-- [ ] Scale bench inventory, reservations, bus gateways and time synchronization.
-
-#### Remote consoles
-
-**Status: Pending.**
-
-- [ ] Provide remote consoles, port forwarding and signed flashing.
-
-#### Optional integrations
-
-**Status: Pending.**
-
-- [ ] Add optional automotive tooling integrations.
-
-#### Multi-installation deliveries
-
-**Status: Pending.**
-
-- [ ] Exchange protected deliveries and evidence between separate installations.
-
-#### AI and IDE gateway
-
-**Status: Pending.**
-
-- [ ] Provide an authenticated gateway for AI agents and IDEs.
-
-#### Mod ecosystem and documentation
-
-**Status: Pending.**
-
-- [ ] Publish mod scaffolding, a mod registry and complete user documentation.
-
-#### Conformance and release readiness
-
-**Status: Pending.**
-
-- [ ] Complete deployment conformance, penetration testing, recovery drills and release readiness.
-- [ ] Complete production security hardening and release qualification.
+| Feature | Status | Deliverables |
+|---|---|---|
+| **Benches at scale** | ⬜ Pending | Scale bench inventory, reservations, bus gateways and time synchronization. |
+| **Remote consoles** | ⬜ Pending | Provide remote consoles, port forwarding and signed flashing. |
+| **Optional integrations** | ⬜ Pending | Add optional automotive tooling integrations. |
+| **Multi-installation deliveries** | ⬜ Pending | Exchange protected deliveries and evidence between separate installations. |
+| **AI and IDE gateway** | ⬜ Pending | Provide an authenticated gateway for AI agents and IDEs. |
+| **Mod ecosystem and documentation** | ⬜ Pending | Publish mod scaffolding, a mod registry and complete user documentation. |
+| **Conformance and release readiness** | ⬜ Pending | • Complete deployment conformance, penetration testing, recovery drills and release readiness.<br>• Complete production security hardening and release qualification. |
 
 ### Reference cockpit and target extensions
 
 These post-hackathon extensions depend on supported hardware, toolchains and licences. They are planned capabilities, not delivered functionality. The initial QNX board and selected-application build are listed under MVP Hackathon above.
 
-#### Target profiles
-
-**Status: Pending.**
-
-- [ ] Validate deployment profiles and prevent development settings from entering release evidence.
-
-#### QNX board and hypervisor capability
-
-**Status: Pending.**
-
-- [ ] Verify QNX board, operating-system and hypervisor support for each selected target.
-
-#### QNX CI eligibility
-
-**Status: Pending.**
-
-- [ ] Verify QNX toolchain and CI licence eligibility.
-
-#### Zenoh messaging security
-
-**Status: Pending.**
-
-- [ ] Validate authenticated simulation messaging and access controls.
-
-#### SIL Kit participant isolation
-
-**Status: Pending.**
-
-- [ ] Validate isolation between simulation participants and runs.
-
-#### Merge-candidate trust
-
-**Status: Pending.**
-
-- [ ] Validate trust boundaries for mixed-origin merge candidates.
-
-#### Reference cockpit launch
-
-**Status: Pending.**
-
-- [ ] Launch the reference Android safety-display environment from pinned inputs.
-
-#### Cockpit signal feed
-
-**Status: Pending.**
-
-- [ ] Feed recorded and live vehicle signals into the display.
-
-#### Radar board path
-
-**Status: Pending.**
-
-- [ ] Run the radar data path on the QNX board.
-
-#### Radar supervision
-
-**Status: Pending.**
-
-- [ ] Supervise and recover the radar process within validated timing limits.
-
-#### Display verdict
-
-**Status: Pending.**
-
-- [ ] Verify display output using independent visual observations.
-
-#### Display freshness
-
-**Status: Pending.**
-
-- [ ] Measure stale-data detection and removal from the display.
-
-#### Radar freshness
-
-**Status: Pending.**
-
-- [ ] Implement and validate the radar freshness state machine.
-
-#### Bench network isolation
-
-**Status: Pending.**
-
-- [ ] Isolate bench connectivity for each lease.
-
-#### Radar-to-display integration
-
-**Status: Pending.**
-
-- [ ] Validate the complete radar-to-display path across physical and virtual targets.
-
-#### QNX guest watchdog
-
-**Status: Pending.**
-
-- [ ] Recover a failed guest without interrupting the safety function on supported hardware.
-
-#### Virtual and physical QNX parity
-
-**Status: Pending.**
-
-- [ ] Compare functional results between virtual and physical QNX targets.
-
-#### Nested QNX targets
-
-**Status: Pending.**
-
-- [ ] Validate nested virtual targets and their measurement limits.
-
-#### Infotainment and safety-display isolation
-
-**Status: Pending.**
-
-- [ ] Verify that infotainment faults do not disrupt the safety display.
-
-#### Cuttlefish workloads
-
-**Status: Pending.**
-
-- [ ] Run Cuttlefish as an isolated platform workload.
-
-#### Android source mirrors
-
-**Status: Pending.**
-
-- [ ] Mirror and pin Android sources internally.
-
-#### Safety-display builds
-
-**Status: Pending.**
-
-- [ ] Rebuild the safety-display environment from recorded inputs.
-
-#### Android signing
-
-**Status: Pending.**
-
-- [ ] Sign and verify Android images with protected keys.
-
-#### Run media streaming
-
-**Status: Pending.**
-
-- [ ] Stream live run media with per-user authorization.
-
-#### Live run timeline
-
-**Status: Pending.**
-
-- [ ] Present a live timeline connecting signals, events and verdicts.
-
-#### Run replay
-
-**Status: Pending.**
-
-- [ ] Replay synchronized run media and evidence.
-
-#### Bench status view
-
-**Status: Pending.**
-
-- [ ] Show live bench availability and health alongside the run.
-
-#### Reference cockpit publication
-
-**Status: Pending.**
-
-- [ ] Publish a reproducible reference-cockpit example.
+| Feature | Status | Deliverables |
+|---|---|---|
+| **Target profiles** | ⬜ Pending | Validate deployment profiles and prevent development settings from entering release evidence. |
+| **QNX board and hypervisor capability** | ⬜ Pending | Verify QNX board, operating-system and hypervisor support for each selected target. |
+| **QNX CI eligibility** | ⬜ Pending | Verify QNX toolchain and CI licence eligibility. |
+| **Zenoh messaging security** | ⬜ Pending | Validate authenticated simulation messaging and access controls. |
+| **SIL Kit participant isolation** | ⬜ Pending | Validate isolation between simulation participants and runs. |
+| **Merge-candidate trust** | ⬜ Pending | Validate trust boundaries for mixed-origin merge candidates. |
+| **Reference cockpit launch** | ⬜ Pending | Launch the reference Android safety-display environment from pinned inputs. |
+| **Cockpit signal feed** | ⬜ Pending | Feed recorded and live vehicle signals into the display. |
+| **Radar board path** | ⬜ Pending | Run the radar data path on the QNX board. |
+| **Radar supervision** | ⬜ Pending | Supervise and recover the radar process within validated timing limits. |
+| **Display verdict** | ⬜ Pending | Verify display output using independent visual observations. |
+| **Display freshness** | ⬜ Pending | Measure stale-data detection and removal from the display. |
+| **Radar freshness** | ⬜ Pending | Implement and validate the radar freshness state machine. |
+| **Bench network isolation** | ⬜ Pending | Isolate bench connectivity for each lease. |
+| **Radar-to-display integration** | ⬜ Pending | Validate the complete radar-to-display path across physical and virtual targets. |
+| **QNX guest watchdog** | ⬜ Pending | Recover a failed guest without interrupting the safety function on supported hardware. |
+| **Virtual and physical QNX parity** | ⬜ Pending | Compare functional results between virtual and physical QNX targets. |
+| **Nested QNX targets** | ⬜ Pending | Validate nested virtual targets and their measurement limits. |
+| **Infotainment and safety-display isolation** | ⬜ Pending | Verify that infotainment faults do not disrupt the safety display. |
+| **Cuttlefish workloads** | ⬜ Pending | Run Cuttlefish as an isolated platform workload. |
+| **Android source mirrors** | ⬜ Pending | Mirror and pin Android sources internally. |
+| **Safety-display builds** | ⬜ Pending | Rebuild the safety-display environment from recorded inputs. |
+| **Android signing** | ⬜ Pending | Sign and verify Android images with protected keys. |
+| **Run media streaming** | ⬜ Pending | Stream live run media with per-user authorization. |
+| **Live run timeline** | ⬜ Pending | Present a live timeline connecting signals, events and verdicts. |
+| **Run replay** | ⬜ Pending | Replay synchronized run media and evidence. |
+| **Bench status view** | ⬜ Pending | Show live bench availability and health alongside the run. |
+| **Reference cockpit publication** | ⬜ Pending | Publish a reproducible reference-cockpit example. |
 
 ## Why Officina SDV
 
