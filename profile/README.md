@@ -15,9 +15,114 @@
 
 The industry is converging on shared open-source vehicle software: **Eclipse S-CORE** as the middleware and **X-Verse** as the co-simulation environment. Officina SDV is the factory around that software. It builds it, tests it in simulation and on real hardware, and keeps the proof that it works. It runs in your own data centre, next to your test lab, and you work with it from GitHub.
 
-> **Status:** this page describes Officina SDV 1.0, the complete platform. See [officina-sdv](https://github.com/officina-sdv/officina-sdv) for the current release.
+> **Status — 3 December 2026:** Officina SDV is under development. The lab foundation has been validated as a proof of concept; job submission is in progress. The checklist below distinguishes completed work from remaining capabilities. The architecture and capability descriptions elsewhere on this page describe the intended platform, not a released feature set.
 
 ---
+
+## Delivery checklist
+
+Checked items are completed within the stated scope. Unchecked items are still missing or incomplete; **in progress** identifies active implementation. A completed proof of concept does not establish production readiness. Later phases and reference-cockpit extensions remain provisional, with no committed delivery dates.
+
+### Lab foundation
+
+- [x] Deploy the lab platform and its core services: identity, secrets, registry, workflow engine, GitOps and object storage.
+- [x] Apply pinned platform configuration through the deployer and GitOps.
+- [x] Complete a lab deployment with all 16 smoke checks passing and its installation evidence stored.
+- [x] Integrate the lab foundation into the development branch.
+- [ ] Complete production security hardening and release qualification.
+
+### First end-to-end workflow and MVP
+
+- [ ] **In progress:** submit a workflow through officina-switchboard and the CLI, with identity and role checks, status, a bounded log tail and a write-once run record. Initial implementation is underway; live validation and integration remain.
+- [ ] Connect GitHub through an outbound-only relay and ephemeral runners, returning workflow results to the required check.
+- [ ] Add an isolated bench worker with one run at a time and recorded execution identity.
+- [ ] Add build and test lanes for S-CORE and the vehicle controller, with signed container images.
+- [ ] Complete the workflow API and CLI: discovery, filtering, logs, cancellation, deletion, artefacts and capacity admission.
+- [ ] Complete GitHub integration: webhook mode, protected checks, account linking and adapter support.
+- [ ] Connect the physical Raspberry Pi bench, with reservations and health checks.
+- [ ] Bring up and validate the board, operating system and radar payload on the supported hardware configuration.
+- [ ] Host the pinned X-Verse stack and a headless driving scenario on the bench worker.
+- [ ] Provide evidence queries and reports linking requirements, tests, results, artefact digests and bench identity.
+- [ ] Validate cruise-control safety scenarios, timing limits and deliberately incorrect fixes.
+- [ ] Demonstrate signed supplier delivery, verification, replay and rejection of tampered images.
+- [ ] Show per-run vehicle signals and bench status in dashboards.
+- [ ] Complete the end-to-end demonstration and MVP acceptance checks.
+
+### Core platform
+
+- [ ] Manage mods, dependencies, pinned revisions and private extensions.
+- [ ] Deliver the developer portal with tools, administration and per-mod pages.
+- [ ] Provide per-user storage, additional storage classes and shared workflow templates.
+- [ ] Complete secrets and identity management, directory federation, MFA and short-lived access.
+- [ ] Support ordered teardown and verified upgrades while preserving evidence and keys.
+- [ ] Isolate tenants and sub-environments with their own quotas and configuration.
+- [ ] Support offline mirrors, transfer bundles and air-gapped installation.
+- [ ] Validate high availability, backups and disaster recovery.
+- [ ] Deliver platform metrics, logs, traces, dashboards and alert routing.
+
+### Builds, virtual targets and developer tools
+
+- [ ] Build S-CORE across supported operating systems and architectures with pinned toolchains.
+- [ ] Provide shared build caching and remote execution with trust separation.
+- [ ] Run virtual ECUs and persistent developer shells, including consoles and multi-ECU networks.
+- [ ] Run integration tests on containers and virtual targets, preserving diagnostic artefacts.
+- [ ] Automate integration and promotion of known-good module sets and system images.
+- [ ] Enforce static analysis, coverage, dependency licensing and documentation checks.
+- [ ] Publish signed release bundles with source revisions, SBOMs and provenance.
+- [ ] Complete evidence aggregation, retention and assessor exports.
+- [ ] Provide self-hosted AI-assisted failure review.
+- [ ] Deliver browser workspaces integrated with caches, mirrors and virtual targets.
+
+### Simulation
+
+- [ ] Host multi-tenant X-Verse simulation services with resource admission and isolated FMU execution.
+- [ ] Support scenario execution, parameter sweeps, replay, import, pause, resume and abort.
+- [ ] Connect S-CORE virtual ECUs to scenarios over automotive interfaces.
+- [ ] Validate deterministic execution and rebuilds, with telemetry tied to simulation time and run identity.
+
+### Benches, collaboration and release
+
+- [ ] Scale bench inventory, reservations, bus gateways and time synchronization.
+- [ ] Provide remote consoles, port forwarding and signed flashing.
+- [ ] Add optional automotive tooling integrations.
+- [ ] Exchange protected deliveries and evidence between separate installations.
+- [ ] Provide an authenticated gateway for AI agents and IDEs.
+- [ ] Publish mod scaffolding, a mod registry and complete user documentation.
+- [ ] Complete deployment conformance, penetration testing, recovery drills and release readiness.
+
+### Reference cockpit and target extensions
+
+These planned extensions depend on supported hardware, toolchains and licences. Their presence here does not mean they are available or that every target configuration is supported.
+
+- [ ] Validate deployment profiles and prevent development settings from entering release evidence.
+- [ ] Verify QNX board, operating-system and hypervisor support for each selected target.
+- [ ] Verify QNX toolchain and CI licence eligibility.
+- [ ] Validate authenticated simulation messaging and participant isolation.
+- [ ] Validate trust boundaries for mixed-origin merge candidates.
+- [ ] Run a minimal QNX application on the physical board.
+- [ ] Launch the reference Android safety-display environment from pinned inputs.
+- [ ] Feed recorded and live vehicle signals into the display.
+- [ ] Run the radar data path on the QNX board.
+- [ ] Build the selected application and S-CORE middleware for QNX with reproducible evidence.
+- [ ] Supervise and recover the radar process within validated timing limits.
+- [ ] Verify display output using independent visual observations.
+- [ ] Measure stale-data detection and removal from the display.
+- [ ] Implement and validate the radar freshness state machine.
+- [ ] Isolate bench connectivity for each lease.
+- [ ] Validate the complete radar-to-display path across physical and virtual targets.
+- [ ] Recover a failed guest without interrupting the safety function on supported hardware.
+- [ ] Compare functional results between virtual and physical QNX targets.
+- [ ] Validate nested virtual targets and their measurement limits.
+- [ ] Verify that infotainment faults do not disrupt the safety display.
+- [ ] Run Cuttlefish as an isolated platform workload.
+- [ ] Mirror and pin Android sources internally.
+- [ ] Rebuild the safety-display environment from recorded inputs.
+- [ ] Sign and verify Android images with protected keys.
+- [ ] Stream live run media with per-user authorization.
+- [ ] Present a live timeline connecting signals, events and verdicts.
+- [ ] Replay synchronized run media and evidence.
+- [ ] Show live bench availability and health alongside the run.
+- [ ] Publish a reproducible reference-cockpit example.
 
 ## Why Officina SDV
 
