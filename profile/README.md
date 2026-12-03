@@ -33,39 +33,21 @@ A completed proof of concept does not establish production readiness. Preparatio
 
 The demonstration connects GitHub, the on-premises factory, X-Verse/CARLA and a selected S-CORE cruise-control component on direct QNX on Raspberry Pi 5. Target outputs are initially captured for comparison with the simulation. Android Automotive and the safety-display cockpit belong to the post-hackathon programme. The features below contribute to the demonstration; their full capabilities may extend beyond the hackathon slice.
 
-**Responsibilities:** Frederico owns the physical target: Raspberry Pi, QNX, the S-CORE application build, bench integration and physical execution. Jefferson owns the virtual environment: X-Verse/CARLA, scenarios, comparison, evidence and visualization. Frederico completes the platform work already in progress; Jefferson integrates the virtual workloads and GitHub workflow. Each owner hands working increments to the other for review and integration testing.
-
-| Feature | Owner → reviewer | Status | Deliverables |
-|---|---|---|---|
-| **Lab platform** | Frederico → Jefferson | ✅ Complete (lab PoC) | ✓ Deploy the lab platform and its core services: identity, secrets, registry, workflow engine, GitOps and object storage.<br>✓ Apply pinned platform configuration through the deployer and GitOps.<br>✓ Complete a lab deployment with all 16 smoke checks passing and its installation evidence stored.<br>✓ Integrate the lab foundation into the development branch. |
-| **Job submission** | Frederico → Jefferson | 🚧 In progress | Submit a workflow through officina-switchboard and the CLI, with identity and role checks, status, a bounded log tail and a write-once run record. Initial implementation is underway; live validation and integration remain. |
-| **GitHub relay** | Jefferson → Frederico | ⬜ Pending | Connect GitHub through an outbound-only relay and ephemeral runners, returning workflow results to the required check. |
-| **Build and test lanes** | Jefferson → Frederico | ⬜ Pending | Add build and test lanes for S-CORE and the vehicle controller, with signed container images. |
-| **Bench worker** | Frederico → Jefferson | ⬜ Pending | Add an isolated bench worker with one run at a time and recorded execution identity. |
-| **X-Verse scenario hosting** | Jefferson → Frederico | ⬜ Pending | Host the pinned X-Verse stack and a headless driving scenario on the bench worker. |
-| **Evidence ledger — initial capabilities** | Jefferson → Frederico | ⬜ Pending | Provide evidence queries and reports linking requirements, tests, results, artefact digests and bench identity. |
-| **Cruise-control safety scenarios** | Jefferson → Frederico | ⬜ Pending | Validate cruise-control safety scenarios, timing limits and deliberately incorrect fixes. |
-| **Run dashboards** | Jefferson → Frederico | ⬜ Pending | Show per-run vehicle signals and bench status in dashboards. |
-| **S-CORE application build for QNX** | Frederico → Jefferson | 📝 Preparation only | Build the selected application and S-CORE middleware for QNX with reproducible evidence. |
-| **QNX board bring-up** | Frederico → Jefferson | ⬜ Pending | • Run a minimal QNX application on the physical board.<br>• Bring up and validate the board, operating system and radar payload on the supported hardware configuration. |
-| **Connected scenario and target comparison** | Frederico → Jefferson | ⬜ Pending | • Connect simulation clock, speed, speed adjustment and cruise engagement to the selected application on QNX.<br>• Capture target speed, acceleration request and cancel outputs, and compare them with the simulation.<br>• Inject radar-data loss and record the observed target and scenario behavior. |
-| **Hackathon demonstration** | Jefferson → Frederico | ⬜ Pending | • Complete the end-to-end demonstration and MVP acceptance checks.<br>• Record the commit-to-result workflow and publish reproducible demonstration instructions and video. |
-
-#### Development and integration plan
-
-Each developer works in a separate clone on their own computer. Share permitted source, interface fixtures and reproducible instructions through Git. Each machine keeps its own credentials, local state and runtime configuration.
-
-| Stage | Frederico — physical | Jefferson — virtual | Joint checkpoint |
-|---|---|---|---|
-| Common baseline | Record the platform checkpoint and QNX/board prerequisites. | Record the simulation baseline and local machine capabilities. | Agree the exact source baseline and signal/result interfaces. |
-| Independent delivery | Complete current job-submission validation; prepare the bench and admitted QNX build/boot path. | Reproduce the virtual scenario; prepare relay integration and labelled input/output fixtures. | Both sides run independently with recorded results. |
-| First integration | Capture real target inputs and outputs; verify bench execution. | Connect the workflow, scenario producer and result return. | Test the commit-to-workflow path and the virtual-to-physical signal path. |
-| Fault and evidence | Execute nominal and fault cases on the board; fix target-side defects. | Compare observations, record evidence and show the run verdict. | Review the same run identities and approved acceptance criteria. |
-| Demonstration | Reproduce the accepted build and physical deployment. | Reproduce the virtual run and assemble instructions and video. | Repeat the complete commit-to-result demonstration. |
-
-**For every delivery:** the author publishes a feature branch and opens a pull request with exact revisions, reproduction commands and observed results. The other person tests that revision against the shared baseline. To combine both unfinished contributions, use a temporary local integration branch; keep each feature's delivery separate. After fixes and peer review, squash-merge the feature PR into `development`, update both local baselines and rerun affected integration checks.
-
-Frederico executes tests requiring the physical board. Jefferson reviews those results and runs portable interface checks locally; this does not count as a second physical run. Label fixtures and replay explicitly. Hardware, toolchain and machine-capacity prerequisites must be verified before their corresponding runs. No connection between the two personal computers is assumed; a distributed live run needs an agreed network and timing setup.
+| Feature | Status | Deliverables |
+|---|---|---|
+| **Lab platform** | ✅ Complete (lab PoC) | ✓ Deploy the lab platform and its core services: identity, secrets, registry, workflow engine, GitOps and object storage.<br>✓ Apply pinned platform configuration through the deployer and GitOps.<br>✓ Complete a lab deployment with all 16 smoke checks passing and its installation evidence stored.<br>✓ Integrate the lab foundation into the development branch. |
+| **Job submission** | 🚧 In progress | Submit a workflow through officina-switchboard and the CLI, with identity and role checks, status, a bounded log tail and a write-once run record. Initial implementation is underway; live validation and integration remain. |
+| **GitHub relay** | ⬜ Pending | Connect GitHub through an outbound-only relay and ephemeral runners, returning workflow results to the required check. |
+| **Build and test lanes** | ⬜ Pending | Add build and test lanes for S-CORE and the vehicle controller, with signed container images. |
+| **Bench worker** | ⬜ Pending | Add an isolated bench worker with one run at a time and recorded execution identity. |
+| **X-Verse scenario hosting** | ⬜ Pending | Host the pinned X-Verse stack and a headless driving scenario on the bench worker. |
+| **Evidence ledger — initial capabilities** | ⬜ Pending | Provide evidence queries and reports linking requirements, tests, results, artefact digests and bench identity. |
+| **Cruise-control safety scenarios** | ⬜ Pending | Validate cruise-control safety scenarios, timing limits and deliberately incorrect fixes. |
+| **Run dashboards** | ⬜ Pending | Show per-run vehicle signals and bench status in dashboards. |
+| **S-CORE application build for QNX** | 📝 Preparation only | Build the selected application and S-CORE middleware for QNX with reproducible evidence. |
+| **QNX board bring-up** | ⬜ Pending | • Run a minimal QNX application on the physical board.<br>• Bring up and validate the board, operating system and radar payload on the supported hardware configuration. |
+| **Connected scenario and target comparison** | ⬜ Pending | • Connect simulation clock, speed, speed adjustment and cruise engagement to the selected application on QNX.<br>• Capture target speed, acceleration request and cancel outputs, and compare them with the simulation.<br>• Inject radar-data loss and record the observed target and scenario behavior. |
+| **Hackathon demonstration** | ⬜ Pending | • Complete the end-to-end demonstration and MVP acceptance checks.<br>• Record the commit-to-result workflow and publish reproducible demonstration instructions and video. |
 
 ### Additional MVP capabilities
 
